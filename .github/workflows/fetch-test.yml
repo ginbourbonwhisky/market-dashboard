@@ -1,0 +1,18 @@
+# GitHub のサーバーから全指標を取れるかを確かめるための手動実行用ワークフロー。
+# 毎朝の定時実行（取得→ページ生成→公開）はステップ3で別に作る。
+name: 取得テスト
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python fetch.py

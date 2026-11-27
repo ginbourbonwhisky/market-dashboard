@@ -1,0 +1,166 @@
+# 指標の定義。上から「段」の順に並べる。
+#
+# 各項目:
+#   id        データファイル名（data/<id>.csv）と、build.py から参照する名前
+#   name      画面に出す名前
+#   stage     段（1 起点 / 2 金利 / 3 心理・為替 / 4 日本株指数 / 5 セクター / 6 個別株）
+#   group     同じ段の中のまとまり（セクターの「輸出・半導体」など）
+#   source    yahoo（yfinance）または mof（財務省 国債金利情報）
+#   symbol    Yahoo Finance のコード
+#   fallback  symbol で取れなかったときに代わりに使うコード（使ったら画面に明記する）
+#   kind      price（変化は%で見る）または yield（変化は%ポイントの差で見る）
+#   market    us / jp / fx（日付の合わせ方と、データが古いかの判定に使う）
+
+stages:
+  1: 起点
+  2: 金利
+  3: 心理・為替
+  4: 日本株指数
+  5: セクター
+  6: 個別株
+
+indicators:
+  - id: us10y
+    name: 米10年金利
+    stage: 2
+    group: 金利
+    source: yahoo
+    symbol: ^TNX
+    kind: yield
+    market: us
+
+  - id: jp10y
+    name: 日本10年金利
+    stage: 2
+    group: 金利
+    source: mof
+    kind: yield
+    market: jp
+
+  - id: sp500
+    name: S&P500
+    stage: 3
+    group: 米国株
+    source: yahoo
+    symbol: ^GSPC
+    kind: price
+    market: us
+
+  - id: nasdaq
+    name: NASDAQ総合
+    stage: 3
+    group: 米国株
+    source: yahoo
+    symbol: ^IXIC
+    kind: price
+    market: us
+
+  - id: sox
+    name: SOX（半導体）
+    stage: 3
+    group: 米国株
+    source: yahoo
+    symbol: ^SOX
+    kind: price
+    market: us
+
+  - id: vix
+    name: VIX
+    stage: 3
+    group: 心理
+    source: yahoo
+    symbol: ^VIX
+    kind: price
+    market: us
+
+  - id: usdjpy
+    name: ドル円
+    stage: 3
+    group: 為替
+    source: yahoo
+    symbol: JPY=X
+    kind: price
+    market: fx
+
+  - id: nikkei
+    name: 日経平均
+    stage: 4
+    group: 日本株指数
+    source: yahoo
+    symbol: ^N225
+    kind: price
+    market: jp
+
+  - id: topix
+    name: TOPIX
+    stage: 4
+    group: 日本株指数
+    source: yahoo
+    symbol: ^TOPX
+    fallback: 1306.T
+    fallback_name: TOPIX連動ETF（1306）で代用
+    kind: price
+    market: jp
+
+  - id: etf_auto
+    name: 自動車・輸送機
+    stage: 5
+    group: 輸出・半導体
+    source: yahoo
+    symbol: 1622.T
+    kind: price
+    market: jp
+
+  - id: etf_elec
+    name: 電機・精密
+    stage: 5
+    group: 輸出・半導体
+    source: yahoo
+    symbol: 1625.T
+    kind: price
+    market: jp
+
+  - id: etf_bank
+    name: 銀行
+    stage: 5
+    group: 銀行・保険
+    source: yahoo
+    symbol: 1631.T
+    kind: price
+    market: jp
+
+  - id: etf_fin
+    name: 金融（除く銀行）
+    stage: 5
+    group: 銀行・保険
+    source: yahoo
+    symbol: 1632.T
+    kind: price
+    market: jp
+
+  - id: etf_growth
+    name: 東証グロース250
+    stage: 5
+    group: グロース
+    source: yahoo
+    symbol: 2516.T
+    kind: price
+    market: jp
+
+  - id: etf_retail
+    name: 小売
+    stage: 5
+    group: 内需
+    source: yahoo
+    symbol: 1630.T
+    kind: price
+    market: jp
+
+  - id: etf_util
+    name: 電力・ガス
+    stage: 5
+    group: 内需
+    source: yahoo
+    symbol: 1627.T
+    kind: price
+    market: jp

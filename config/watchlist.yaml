@@ -1,0 +1,10 @@
+# ウォッチ銘柄（6 個別株）。ここに追加・削除するだけで取得と表示に反映される。
+# symbol は Yahoo Finance のコード（東証は末尾に .T）。name は省略可。
+#
+# このファイルは公開リポジトリに入る。保有数量や取得単価は書かないこと。
+
+stocks:
+  - symbol: 4499.T
+    name: Speee
+  - symbol: 378A.T
+    name: Hit

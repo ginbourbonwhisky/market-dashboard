@@ -1,0 +1,149 @@
+{
+  "fetched_at": "2026-11-27T09:41:14+00:00",
+  "indicators": {
+    "us10y": {
+      "ok": true,
+      "symbol": "^TNX",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-25",
+      "error": null
+    },
+    "jp10y": {
+      "ok": true,
+      "symbol": "財務省 国債金利情報",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-26",
+      "error": null
+    },
+    "sp500": {
+      "ok": true,
+      "symbol": "^GSPC",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-25",
+      "error": null
+    },
+    "nasdaq": {
+      "ok": true,
+      "symbol": "^IXIC",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-25",
+      "error": null
+    },
+    "sox": {
+      "ok": true,
+      "symbol": "^SOX",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-25",
+      "error": null
+    },
+    "vix": {
+      "ok": true,
+      "symbol": "^VIX",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "usdjpy": {
+      "ok": true,
+      "symbol": "JPY=X",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "nikkei": {
+      "ok": true,
+      "symbol": "^N225",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "topix": {
+      "ok": true,
+      "symbol": "1306.T",
+      "substitute": true,
+      "substitute_label": "TOPIX連動ETF（1306）で代用",
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_auto": {
+      "ok": true,
+      "symbol": "1622.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_elec": {
+      "ok": true,
+      "symbol": "1625.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_bank": {
+      "ok": true,
+      "symbol": "1631.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_fin": {
+      "ok": true,
+      "symbol": "1632.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_growth": {
+      "ok": true,
+      "symbol": "2516.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_retail": {
+      "ok": true,
+      "symbol": "1630.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "etf_util": {
+      "ok": true,
+      "symbol": "1627.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "stock:4499.T": {
+      "ok": true,
+      "symbol": "4499.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    },
+    "stock:378A.T": {
+      "ok": true,
+      "symbol": "378A.T",
+      "substitute": false,
+      "substitute_label": null,
+      "last_date": "2026-11-27",
+      "error": null
+    }
+  }
+}
