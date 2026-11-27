@@ -19,20 +19,13 @@ import re
 import sys
 import time
 import unicodedata
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
-import yaml
 import yfinance as yf
 
-ROOT = Path(__file__).resolve().parent
-CONFIG_DIR = ROOT / "config"
-DATA_DIR = ROOT / "data"
-STOCK_DIR = DATA_DIR / "stocks"
-LOG_DIR = ROOT / "logs"
-STATUS_PATH = DATA_DIR / "status.json"
+from common import LOG_DIR, MARKET_CLOSE, STATUS_PATH, load_targets, read_csv
 
 # 毎回2年分を取り直す。配当落ちで Adj Close の過去分が書き換わっても、
 # 連動チェックに使う期間（最大120営業日）の中では値がそろうようにするため
@@ -45,14 +38,6 @@ MOF_COLUMN = "10年"
 # 和暦の元年の前年（R1 = 2019 → 2018 + 1）
 ERA_BASE = {"M": 1867, "T": 1911, "S": 1925, "H": 1988, "R": 2018}
 WAREKI = re.compile(r"^([MTSHR])(\d+)\.(\d+)\.(\d+)$")
-
-# 当日の足がまだ確定していない（取引中）かを判定するための、市場ごとの時間帯と確定時刻。
-# 為替は24時間動いているので、Yahoo の日足の区切り（ロンドン時間）の当日分は常に暫定とする
-MARKET_CLOSE = {
-    "jp": ("Asia/Tokyo", dt.time(15, 45)),
-    "us": ("America/New_York", dt.time(16, 20)),
-    "fx": ("Europe/London", None),
-}
 
 log = logging.getLogger("fetch")
 
@@ -73,30 +58,6 @@ def setup_logging(now):
     log.setLevel(logging.INFO)
     # yfinance は取得失敗を自前で長々と出力するので黙らせ、理由はこちらで記録する
     logging.getLogger("yfinance").setLevel(logging.CRITICAL)
-
-
-def load_targets():
-    """tickers.yaml と watchlist.yaml を、取得対象のリストにまとめる。"""
-    tickers = yaml.safe_load((CONFIG_DIR / "tickers.yaml").read_text(encoding="utf-8"))
-    targets = []
-    for ind in tickers["indicators"]:
-        targets.append({**ind, "path": DATA_DIR / f"{ind['id']}.csv"})
-
-    watchlist = yaml.safe_load((CONFIG_DIR / "watchlist.yaml").read_text(encoding="utf-8")) or {}
-    for stock in watchlist.get("stocks") or []:
-        symbol = str(stock["symbol"])
-        targets.append({
-            "id": f"stock:{symbol}",
-            "name": stock.get("name") or symbol,
-            "stage": 6,
-            "group": "個別株",
-            "source": "yahoo",
-            "symbol": symbol,
-            "kind": "price",
-            "market": "jp" if symbol.endswith(".T") else "us",
-            "path": STOCK_DIR / f"{symbol}.csv",
-        })
-    return targets
 
 
 # ---- Yahoo Finance ----
@@ -203,12 +164,6 @@ def fetch_mof(target):
 
 
 # ---- 保存 ----
-
-def read_csv(path):
-    if not path.exists():
-        return None
-    return pd.read_csv(path, dtype={"date": str})
-
 
 def mark_provisional(df, market, now):
     """最終行が取引中（未確定）の足なら provisional=1 にする。"""

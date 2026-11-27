@@ -10,6 +10,8 @@
 #   fallback  symbol で取れなかったときに代わりに使うコード（使ったら画面に明記する）
 #   kind      price（変化は%で見る）または yield（変化は%ポイントの差で見る）
 #   market    us / jp / fx（日付の合わせ方と、データが古いかの判定に使う）
+#   calendar  ほかの指標の id。その指標にある日付の行だけを使う（任意）
+#   unit      値のうしろに付ける単位（任意）
 
 stages:
   1: 起点
@@ -65,22 +67,25 @@ indicators:
     market: us
 
   - id: vix
-    name: VIX
+    name: VIX（恐怖指数）
     stage: 3
-    group: 心理
+    group: VIX・為替
     source: yahoo
     symbol: ^VIX
     kind: price
     market: us
+    # Yahoo には米国の休場日や時間外の値もあるので、S&P500 の営業日だけを使う
+    calendar: sp500
 
   - id: usdjpy
     name: ドル円
     stage: 3
-    group: 為替
+    group: VIX・為替
     source: yahoo
     symbol: JPY=X
     kind: price
     market: fx
+    unit: 円
 
   - id: nikkei
     name: 日経平均
@@ -164,3 +169,31 @@ indicators:
     symbol: 1627.T
     kind: price
     market: jp
+
+# 連動チェック。過去 windows 営業日の日次変化で相関係数を出す。
+# 価格は変化率（%）、金利は変化幅（%ポイント）で見る。
+#   align: same     日本の同じ日どうし（ドル円は Yahoo の日足＝ロンドン時間区切り）
+#          prev_us  日本のt日と、その直前の米国営業日を対応させる。
+#                   米国が休場で新しい終値がない日本の日は除く
+correlation_windows: [60, 120]
+
+correlations:
+  - label: 日経平均 × 前夜のS&P500
+    a: nikkei
+    b: sp500
+    align: prev_us
+
+  - label: 日経平均 × ドル円
+    a: nikkei
+    b: usdjpy
+    align: same
+
+  - label: 銀行ETF × 日本10年金利の変化幅
+    a: etf_bank
+    b: jp10y
+    align: same
+
+  - label: グロースETF × 米10年金利の変化幅
+    a: etf_growth
+    b: us10y
+    align: prev_us
