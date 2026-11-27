@@ -3,6 +3,8 @@
 #
 # dates には結果が発表される日を、公式サイトに載っている現地の日付で書く。
 # （FOMC は2日間の2日目、日銀会合は最終日）
+# time は発表時刻（tz の現地時間）。画面では日本時間に直して出す（夏時間も自動で反映）。
+# 発表時刻が決まっていないものは time を書かず、time_note に書く。
 # 過去の日付は消さなくてよい（前回からの日数の計算に使う）。
 # 新しい年の日程が公表されたら、各 source のページを見て追記する。
 
@@ -10,7 +12,8 @@ events:
   - id: fomc
     name: FOMC
     detail: 米連邦公開市場委員会
-    time_jst: 発表は日本時間 翌4:00（夏時間 3:00）
+    time: "14:00"
+    tz: America/New_York
     source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
     dates:
       - 2026-01-28
@@ -33,7 +36,8 @@ events:
   - id: us_cpi
     name: 米CPI
     detail: 消費者物価指数
-    time_jst: 発表は日本時間 22:30（夏時間 21:30）
+    time: "08:30"
+    tz: America/New_York
     source: https://www.bls.gov/schedule/news_release/cpi.htm
     dates:
       - 2026-11-10
@@ -54,7 +58,8 @@ events:
   - id: us_jobs
     name: 米雇用統計
     detail: 非農業部門雇用者数・失業率
-    time_jst: 発表は日本時間 22:30（夏時間 21:30）
+    time: "08:30"
+    tz: America/New_York
     source: https://www.bls.gov/schedule/news_release/empsit.htm
     dates:
       - 2026-11-06
@@ -75,7 +80,8 @@ events:
   - id: boj
     name: 日銀会合
     detail: 金融政策決定会合
-    time_jst: 発表は昼ごろ（時刻は未定）
+    time_note: 昼ごろ
+    tz: Asia/Tokyo
     source: https://www.boj.or.jp/mopo/mpmsche_minu/index.htm
     dates:
       - 2026-01-23
